@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+.slick-slide {
+  height: auto !important;
+  /* display: flex !important; */
+}

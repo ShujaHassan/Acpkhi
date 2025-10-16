@@ -1,0 +1,45 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm install 20
+        - node --version
+        - npm install -g npm@latest
+        - rm -rf node_modules package-lock.json
+        - npm install
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - "**/*"
+  cache:
+    paths:
+      - .npm/**/*
+      - node_modules/**/*
+customHeaders:
+  # Prevent index.html from being cached
+  - pattern: "**/index.html"
+    headers:
+      - key: "Cache-Control"
+        value: "no-cache, no-store, must-revalidate"
+
+  # Cache JS files forever (because they are hashed)
+  - pattern: "**/*.js"
+    headers:
+      - key: "Cache-Control"
+        value: "public, max-age=31536000, immutable"
+
+  # Cache CSS files forever
+  - pattern: "**/*.css"
+    headers:
+      - key: "Cache-Control"
+        value: "public, max-age=31536000, immutable"
+
+  # Cache images and fonts forever
+  - pattern: "**/*.{png,jpg,jpeg,gif,webp,svg,ico,woff2,woff,ttf,eot}"
+    headers:
+      - key: "Cache-Control"
+        value: "public, max-age=31536000, immutable"
